@@ -3,9 +3,9 @@
     <!-- Header -->
     <string name="app_name">Pixel Timer</string>
     <string name="app_title">Pixel Timer</string>
-    <string name="app_subtitle">CVE-2026-98260 · Pixel 8 Pro</string>
-    <string name="tested_profile">Only tested on Pixel 8 Pro · CP3A.261005.005</string>
-    <string name="unsupported_profile">Unsupported device or kernel. This build requires the tested Pixel 8 Pro kernel.</string>
+    <string name="app_subtitle">CVE-2026-98260 · Pixel 8 Pro &amp; Pixel 9a</string>
+    <string name="tested_profile">Pixel 8 Pro · CP3A.261005.005 · Pixel 9a · CP4A.261205.008.B2 (tested)</string>
+    <string name="unsupported_profile">Unsupported device or kernel. Requires Pixel 8 Pro CP3A.261005.005 or Pixel 9a CP4A.261205.008.B2 stock kernels.</string>
 
     <!-- Root status -->
     <string name="root_checking">Checking…</string>
@@ -45,6 +45,8 @@
 
     <!-- Log -->
     <string name="log_label">LOG</string>
+    <string name="copy_log">Copy</string>
+    <string name="log_copied">Log copied</string>
     <string name="log_run_started">run started</string>
     <string name="log_root_ok">ROOT OK — grant su in the manager app (cleared on reboot)</string>
     <string name="log_unverified">exit 0 but KSU unverified — check the log</string>
@@ -58,7 +60,7 @@
     <!-- Dialogs -->
     <string name="dialog_run_title">Start rooting</string>
     <string name="dialog_rerun_title">Re-root</string>
-    <string name="dialog_run_msg">Run the Pixel 8 Pro CVE-2026-98260 timer exploit and load KernelSU Next.\n\nTested only on Pixel 8 Pro with kernel 6.1.162-android14-11-g9dd05ae3a1de-ab16261587. A failed run may require a reboot.\n\nContinue?</string>
+    <string name="dialog_run_msg">Run the CVE-2026-98260 timer exploit and load KernelSU Next.\n\nSupported: Pixel 8 Pro (CP3A.261005.005, kernel 6.1.162-android14-11-g9dd05ae3a1de-ab16261587, device-tested) and Pixel 9a (CP4A.261205.008.B2, kernel 6.1.172-android14-11-g685790ab5382-ab16614533, device-tested). A failed run may require a reboot.\n\nContinue?</string>
     <string name="dialog_rerun_msg">The device is already rooted.\nRun the exploit again?\n\n(The load step is skipped when the module is already live.)</string>
     <string name="dialog_confirm_run">Run</string>
     <string name="dialog_cancel">Cancel</string>

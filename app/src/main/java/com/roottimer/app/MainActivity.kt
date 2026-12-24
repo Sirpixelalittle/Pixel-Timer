@@ -1,6 +1,9 @@
 package com.roottimer.app
 
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.ComponentName
+import android.content.Context
 import android.content.Intent
 import android.content.ServiceConnection
 import android.content.pm.PackageManager
@@ -10,6 +13,7 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -179,6 +183,7 @@ class MainActivity : ComponentActivity() {
                     isRunning = isRunning,
                     autoRoot = autoRoot,
                     logs = logs,
+                    onCopyLog = { copyLogs() },
                     onRun = { showRunConfirm = true },
                     onAutoToggle = { checked ->
                         if (checked && DeviceProfile.isSupported()) showAutoConfirm = true
@@ -426,6 +431,14 @@ class MainActivity : ComponentActivity() {
     private fun appendLog(line: String) {
         if (logs.size > 4000) return // hard cap
         logs.add(line)
+    }
+
+    private fun copyLogs() {
+        val text = logs.joinToString("\n")
+        if (text.isEmpty()) return
+        val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+        clipboard.setPrimaryClip(ClipData.newPlainText("Pixel Timer log", text))
+        Toast.makeText(this, R.string.log_copied, Toast.LENGTH_SHORT).show()
     }
 
     private fun openManager() {
