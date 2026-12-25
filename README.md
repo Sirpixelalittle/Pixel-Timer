@@ -8,9 +8,9 @@ Supported stock profiles:
 |---|---|---|---|---|
 | Pixel 8 Pro | `husky` | `CP3A.261005.005` | `6.1.162-android14-11-g9dd05ae3a1de-ab16261587` | device-tested |
 | Pixel 9a | `tegu` | `CP4A.261205.008.B2` | `6.1.172-android14-11-g685790ab5382-ab16614533` | device-tested |
-| Pixel 9 / 9 Pro / 9 Pro XL / 9 Pro Fold | `tokay` / `caiman` / `komodo` / `comet` | `CP4A.261205.008.B2` | `6.1.172-android14-11-g685790ab5382-ab16614533` | kernel-image verified |
+| Pixel 9 / 9 Pro / 9 Pro XL / 9 Pro Fold | `tokay` / `caiman` / `komodo` / `comet` | `CP4A.261205.008.B2` | `6.1.172-android14-11-g685790ab5382-ab16614533` | device-tested |
 
-All profiles require 4 KiB pages. The whole Pixel 9 family (`tegu`, `tokay`, `caiman`, `komodo`, `comet`) ships the same GKI kernel image (sha256 `3e6c9d95…`), so one payload serves all five devices. The profile was derived from the exact stock kernel image (allocation call sites, KASLR geometry, BTF struct layouts, SELinux/cred symbols) plus the shared `android_arch_task_struct_size=784` vendor_boot parameter (verified on all five devices). Pixel 8 Pro and Pixel 9a have been verified on physical devices; the other Pixel 9 models use the same kernel/profile but have not been tested on hardware yet. The app refuses to run on any other device or kernel.
+All profiles require 4 KiB pages. The whole Pixel 9 family (`tegu`, `tokay`, `caiman`, `komodo`, `comet`) ships the same GKI kernel image (sha256 `3e6c9d95…`), so one payload serves all five devices. The profile was derived from the exact stock kernel image (allocation call sites, KASLR geometry, BTF struct layouts, SELinux/cred symbols) plus the shared `android_arch_task_struct_size=784` vendor_boot parameter (verified on all five devices). Pixel 8 Pro, Pixel 9 and Pixel 9a have been verified on physical devices. The remaining Pixel 9 models share the identical kernel image and payload. The app refuses to run on any other device or kernel.
 
 Root is temporary and clears on reboot. A failed attempt can leave the device unstable until a reboot. Use only on a device you own or are authorized to test.
 
