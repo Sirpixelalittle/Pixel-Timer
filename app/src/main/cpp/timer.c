@@ -44,8 +44,8 @@
 /* All kernel-build-specific constants (sites, cache sizes, struct offsets,
  * link-time symbols) live in the profile headers; only exploit tuning stays
  * here. Each device build compiles one payload with its own header. */
-#ifdef PIXEL_PROFILE_TEGU
-#include "offsets_tegu.h"
+#ifdef PIXEL_PROFILE_PIXEL9
+#include "offsets_pixel9.h"
 #else
 #include "offsets.h"
 #endif

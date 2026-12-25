@@ -4,8 +4,8 @@
  * Symbols, allocation return sites and struct layouts: boot.img kernel,
  * kallsyms, BTF and disassembly. Do not reuse for another kernel build.
  */
-#ifndef PIXEL_TIMER_OFFSETS_TEGU_H
-#define PIXEL_TIMER_OFFSETS_TEGU_H
+#ifndef PIXEL_TIMER_OFFSETS_PIXEL9_H
+#define PIXEL_TIMER_OFFSETS_PIXEL9_H
 #define TARGET_RELEASE "6.1.172-android14-11-g685790ab5382-ab16614533"
 #define TARGET_DEVICE "tegu"
 #define TARGET_DEVICES { "tegu", "tokay", "caiman", "komodo", "comet" }
