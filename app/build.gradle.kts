@@ -6,8 +6,11 @@ plugins {
 
 // ─────────────────────────────────────────────────────────────────────────
 // Payload builds: timer.c + profile offsets + pixel_main.inc
-//   Pixel 8 Pro (husky)      → libtimer_husky.so
-//   Pixel 9 series (tegu/...) → libtimer_pixel9.so (PIXEL_PROFILE_PIXEL9)
+//   Pixel 8 Pro (husky)        → libtimer_husky.so
+//   Pixel 9 series             → libtimer_pixel9.so (PIXEL_PROFILE_PIXEL9)
+//   Pixel 10a (stallion)       → libtimer_stallion.so (PIXEL_PROFILE_STALLION)
+//   Pixel 10 series            → libtimer_pixel10.so (PIXEL_PROFILE_PIXEL10)
+//   Pixel 11 series            → libtimer_pixel11.so (PIXEL_PROFILE_PIXEL11)
 //
 // The CVE-2026-98260 binaries ship inside the APK and are executed straight
 // from nativeLibraryDir (useLegacyPackaging keeps them uncompressed).  Building
@@ -57,6 +60,9 @@ fun registerPayloadTask(name: String, out: File, defines: List<String>) =
             src,
             file("src/main/cpp/offsets.h"),
             file("src/main/cpp/offsets_pixel9.h"),
+            file("src/main/cpp/offsets_stallion.h"),
+            file("src/main/cpp/offsets_pixel10.h"),
+            file("src/main/cpp/offsets_pixel11.h"),
             file("src/main/cpp/pixel_main.inc")
         )
         outputs.file(out)
@@ -101,10 +107,28 @@ val buildPayloadPixel9 = registerPayloadTask(
     File(payloadDir, "libtimer_pixel9.so"),
     listOf("-DPIXEL_PROFILE_PIXEL9")
 )
+val buildPayloadStallion = registerPayloadTask(
+    "buildPayloadStallion",
+    File(payloadDir, "libtimer_stallion.so"),
+    listOf("-DPIXEL_PROFILE_STALLION")
+)
+val buildPayloadPixel10 = registerPayloadTask(
+    "buildPayloadPixel10",
+    File(payloadDir, "libtimer_pixel10.so"),
+    listOf("-DPIXEL_PROFILE_PIXEL10")
+)
+val buildPayloadPixel11 = registerPayloadTask(
+    "buildPayloadPixel11",
+    File(payloadDir, "libtimer_pixel11.so"),
+    listOf("-DPIXEL_PROFILE_PIXEL11")
+)
 val buildPayload by tasks.registering {
     group = "build"
     description = "Builds all timer exploit payloads into jniLibs (arm64)"
-    dependsOn(buildPayloadHusky, buildPayloadPixel9)
+    dependsOn(
+        buildPayloadHusky, buildPayloadPixel9, buildPayloadStallion,
+        buildPayloadPixel10, buildPayloadPixel11
+    )
 }
 
 android {
@@ -184,6 +208,9 @@ tasks.named<Delete>("clean") {
         file("src/main/jniLibs/arm64-v8a/libtimer.so"),
         file("src/main/jniLibs/arm64-v8a/libtimer_husky.so"),
         file("src/main/jniLibs/arm64-v8a/libtimer_pixel9.so"),
-        file("src/main/jniLibs/arm64-v8a/libtimer_tegu.so")
+        file("src/main/jniLibs/arm64-v8a/libtimer_tegu.so"),
+        file("src/main/jniLibs/arm64-v8a/libtimer_stallion.so"),
+        file("src/main/jniLibs/arm64-v8a/libtimer_pixel10.so"),
+        file("src/main/jniLibs/arm64-v8a/libtimer_pixel11.so")
     ))
 }

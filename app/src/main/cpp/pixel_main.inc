@@ -122,7 +122,7 @@ static int root_worker(const char *mode)
           "grep -q '^CapEff:.*000001ffffffffff' /proc/self/status || exit 2; "
           "echo ROOT_VERIFIED; "
           "/system/bin/linker64 /data/local/tmp/pixel-timer-app/ksud "
-          "late-load --kmi android14-6.1 --package-name com.rifsxd.ksunext; "
+          "late-load --kmi " TARGET_KMI " --package-name com.rifsxd.ksunext; "
           "rc=$?; "
           "i=0; while [ $i -lt 30 ] && ! grep -q '^kernelsu ' /proc/modules; do sleep 1; i=$((i+1)); done; "
           "if grep -q '^kernelsu ' /proc/modules; then echo KSU_LOADED; rc=0; else echo KSU_NOT_LOADED; test $rc -eq 0 && rc=3; fi; "
@@ -215,8 +215,8 @@ int main(int argc, char **argv)
     g_cred_live = 1;
     if (stage_write(0, 0, "selinux", raw, NULL, SELINUX_ENFORCE_ZAP) ||
         stage_write(fc.A + CRED_UID_OFF, 0, "uid_gid", raw, NULL, 0) ||
-        stage_write(fc.A + 0x14, 0, "euid_egid", raw, NULL, 0) ||
-        stage_write(fc.A + 0x0c, 0, "suid_sgid", raw, NULL, 0))
+        stage_write(fc.A + CRED_EUID_OFF, 0, "euid_egid", raw, NULL, 0) ||
+        stage_write(fc.A + CRED_SUID_OFF, 0, "suid_sgid", raw, NULL, 0))
         park_forever("credential repair stage failed");
     if (write(go_fd, "A", 1) != 1) park_forever("worker wake failed");
     close(go_fd);

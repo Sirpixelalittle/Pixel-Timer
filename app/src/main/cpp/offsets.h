@@ -6,6 +6,7 @@
 #define PIXEL_TIMER_OFFSETS_H
 #define TARGET_RELEASE "6.1.162-android14-11-g9dd05ae3a1de-ab16261587"
 #define TARGET_DEVICE "husky"
+#define TARGET_KMI "android14-6.1"
 #define PAGE 4096UL
 #define TRACE_CPUS 9
 #define STATIC_TIMER_SITE 0xffffffc008192f7cULL
@@ -29,6 +30,19 @@
 #define OFF_TQ_LEFTMOST_1 0x7b8ULL
 #define OFF_TQ_LEFTMOST_2 0x7d0ULL
 #define CRED_UID_OFF 4ULL
+#define CRED_SUID_OFF 0x0cULL
+#define CRED_EUID_OFF 0x14ULL
+/* 6.1 cred layout (offsets.h / offsets_pixel9.h share it). */
+#define OFF_CRED_CAP_INHERITABLE 0x28ULL
+#define OFF_CRED_CAP_PERMITTED 0x30ULL
+#define OFF_CRED_CAP_EFFECTIVE 0x38ULL
+#define OFF_CRED_CAP_BSET 0x40ULL
+#define OFF_CRED_CAP_AMBIENT 0x48ULL
+#define OFF_CRED_SECURITY 0x78ULL
+#define OFF_CRED_USER 0x80ULL
+#define OFF_CRED_USER_NS 0x88ULL
+#define OFF_CRED_UCOUNTS 0x90ULL
+#define OFF_CRED_GROUP_INFO 0x98ULL
 #define SELINUX_STATE_STATIC 0xffffffc00a25b448ULL
 /* This kernel places notif_lock at -8; initialized at +2 must survive. */
 #define SELINUX_ENFORCE_ZAP (SELINUX_STATE_STATIC - 7ULL)

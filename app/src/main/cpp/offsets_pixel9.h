@@ -6,10 +6,20 @@
  */
 #ifndef PIXEL_TIMER_OFFSETS_PIXEL9_H
 #define PIXEL_TIMER_OFFSETS_PIXEL9_H
+/* Identity macros may be pre-defined by wrappers (stallion). */
+#ifndef TARGET_RELEASE
 #define TARGET_RELEASE "6.1.172-android14-11-g685790ab5382-ab16614533"
+#endif
+#ifndef TARGET_DEVICE
 #define TARGET_DEVICE "tegu"
+#endif
+#ifndef TARGET_DEVICES
 #define TARGET_DEVICES { "tegu", "tokay", "caiman", "komodo", "comet" }
+#endif
+#ifndef TARGET_LABEL
 #define TARGET_LABEL "pixel9"
+#endif
+#define TARGET_KMI "android14-6.1"
 #define PAGE 4096UL
 /* Tensor G4: 8 CPUs (husky's Tensor G3 has 9). */
 #define TRACE_CPUS 8
@@ -38,6 +48,18 @@
 #define OFF_TQ_LEFTMOST_1 0x7b8ULL
 #define OFF_TQ_LEFTMOST_2 0x7d0ULL
 #define CRED_UID_OFF 4ULL
+#define CRED_SUID_OFF 0x0cULL
+#define CRED_EUID_OFF 0x14ULL
+#define OFF_CRED_CAP_INHERITABLE 0x28ULL
+#define OFF_CRED_CAP_PERMITTED 0x30ULL
+#define OFF_CRED_CAP_EFFECTIVE 0x38ULL
+#define OFF_CRED_CAP_BSET 0x40ULL
+#define OFF_CRED_CAP_AMBIENT 0x48ULL
+#define OFF_CRED_SECURITY 0x78ULL
+#define OFF_CRED_USER 0x80ULL
+#define OFF_CRED_USER_NS 0x88ULL
+#define OFF_CRED_UCOUNTS 0x90ULL
+#define OFF_CRED_GROUP_INFO 0x98ULL
 #define SELINUX_STATE_STATIC 0xffffffc00a27c848ULL
 /* Same selinux_state layout as husky: avc_latest_notif_update.notif_lock is
  * at -8, enforcing at +0, and initialized at +2 must survive the 8-byte zero

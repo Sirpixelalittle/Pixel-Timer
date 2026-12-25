@@ -62,8 +62,8 @@ class RootService(private val context: Context) : IRootService.Stub() {
         }
         val profile = DeviceProfile.current()
         if (profile == null) {
-            log(callback, "error: unsupported device, kernel, or page size; supported profiles: " +
-                "Pixel 8 Pro CP3A.261005.005, Pixel 9 series CP4A.261205.008.B2")
+            log(callback, "error: unsupported device, kernel, or page size; supported: " +
+                "Pixel 8 Pro, Pixel 9 series, Pixel 10 series, Pixel 10a, Pixel 11 series")
             return 2
         }
         if (moduleLive()) {

@@ -3,9 +3,9 @@
     <!-- Header -->
     <string name="app_name">Pixel Timer</string>
     <string name="app_title">Pixel Timer</string>
-    <string name="app_subtitle">CVE-2026-98260 · Pixel 8 Pro &amp; Pixel 9 시리즈</string>
-    <string name="tested_profile">테스트됨: Pixel 8 Pro · Pixel 9 · Pixel 9a · 동일 프로파일: Pixel 9 Pro / 9 Pro XL / 9 Pro Fold (CP4A.261205.008.B2)</string>
-    <string name="unsupported_profile">지원되지 않는 기기 또는 커널입니다. Pixel 8 Pro CP3A.261005.005 또는 지원되는 Pixel 9 시리즈 CP4A.261205.008.B2 순정 빌드가 필요합니다.</string>
+    <string name="app_subtitle">CVE-2026-98260 · Pixel 8 Pro – Pixel 11 시리즈</string>
+    <string name="tested_profile">테스트됨: Pixel 8 Pro · Pixel 9 · Pixel 9a · 추가: Pixel 10 시리즈, Pixel 10a &amp; Pixel 11 시리즈 (커널 이미지 검증됨)</string>
+    <string name="unsupported_profile">지원되지 않는 기기 또는 커널입니다. 지원되는 순정 프로파일이 필요합니다: Pixel 8 Pro CP3A.261005.005, Pixel 9 시리즈 CP4A.261205.008.B2, Pixel 10a CP4A.261205.008.B4, Pixel 10 시리즈 CP4A.261205.008.B3 또는 Pixel 11 시리즈 CP4A.261205.008.A2/B2.</string>
 
     <!-- Root status -->
     <string name="root_checking">확인 중…</string>
@@ -60,7 +60,7 @@
     <!-- Dialogs -->
     <string name="dialog_run_title">루팅 시작</string>
     <string name="dialog_rerun_title">재루팅</string>
-    <string name="dialog_run_msg">CVE-2026-98260 타이머 익스플로잇을 실행하고 KernelSU Next를 로드합니다.\n\n지원 순정 프로파일: Pixel 8 Pro (CP3A.261005.005, 기기 테스트됨), Pixel 9 시리즈 — Pixel 9 / 9 Pro / 9 Pro XL / 9 Pro Fold / 9a (CP4A.261205.008.B2, 동일한 순정 커널; Pixel 9와 Pixel 9a에서 검증됨, 나머지 Pixel 9 모델은 동일한 커널/프로파일 공유). 정확한 기기, 커널, 4 KiB 페이지가 필요합니다. 실패하면 재부팅이 필요할 수 있습니다.\n\n계속할까요?</string>
+    <string name="dialog_run_msg">CVE-2026-98260 타이머 익스플로잇을 실행하고 KernelSU Next를 로드합니다.\n\n지원 순정 프로파일: Pixel 8 Pro (CP3A.261005.005, 기기 테스트됨); Pixel 9 시리즈 — Pixel 9 / 9 Pro / 9 Pro XL / 9 Pro Fold / 9a (CP4A.261205.008.B2, 동일한 순정 커널; Pixel 9와 Pixel 9a에서 검증됨); Pixel 10a (CP4A.261205.008.B4), Pixel 10 시리즈 (CP4A.261205.008.B3), Pixel 11 시리즈 (CP4A.261205.008.A2/B2, 커널 이미지 검증 단계). 정확한 기기, 커널, 4 KiB 페이지가 필요합니다. 실패하면 재부팅이 필요할 수 있습니다.\n\n계속할까요?</string>
     <string name="dialog_rerun_msg">이미 루팅되어 있습니다.\n다시 익스플로잇을 실행할까요?\n\n(모듈이 이미 로드되어 있으면 로드 단계는 건너뜁니다)</string>
     <string name="dialog_confirm_run">실행</string>
     <string name="dialog_cancel">취소</string>

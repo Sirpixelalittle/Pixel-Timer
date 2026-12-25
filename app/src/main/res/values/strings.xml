@@ -3,9 +3,9 @@
     <!-- Header -->
     <string name="app_name">Pixel Timer</string>
     <string name="app_title">Pixel Timer</string>
-    <string name="app_subtitle">CVE-2026-98260 · Pixel 8 Pro &amp; Pixel 9 series</string>
-    <string name="tested_profile">Tested: Pixel 8 Pro · Pixel 9 · Pixel 9a · Same profile: Pixel 9 Pro / 9 Pro XL / 9 Pro Fold (CP4A.261205.008.B2)</string>
-    <string name="unsupported_profile">Unsupported device or kernel. Requires Pixel 8 Pro CP3A.261005.005 or a supported Pixel 9 series CP4A.261205.008.B2 stock build.</string>
+    <string name="app_subtitle">CVE-2026-98260 · Pixel 8 Pro – Pixel 11 series</string>
+    <string name="tested_profile">Tested: Pixel 8 Pro · Pixel 9 · Pixel 9a · Also: Pixel 10 series, Pixel 10a &amp; Pixel 11 series (kernel-image verified)</string>
+    <string name="unsupported_profile">Unsupported device or kernel. Requires a supported stock profile: Pixel 8 Pro CP3A.261005.005, Pixel 9 series CP4A.261205.008.B2, Pixel 10a CP4A.261205.008.B4, Pixel 10 series CP4A.261205.008.B3 or Pixel 11 series CP4A.261205.008.A2/B2.</string>
 
     <!-- Root status -->
     <string name="root_checking">Checking…</string>
@@ -60,7 +60,7 @@
     <!-- Dialogs -->
     <string name="dialog_run_title">Start rooting</string>
     <string name="dialog_rerun_title">Re-root</string>
-    <string name="dialog_run_msg">Run the CVE-2026-98260 timer exploit and load KernelSU Next.\n\nSupported stock profiles: Pixel 8 Pro (CP3A.261005.005, device-tested) and the Pixel 9 series — Pixel 9 / 9 Pro / 9 Pro XL / 9 Pro Fold / 9a on CP4A.261205.008.B2 (same stock kernel; verified on Pixel 9 and Pixel 9a, the other Pixel 9 models share the same kernel/profile). Exact device, kernel and 4 KiB pages are required. A failed run may require a reboot.\n\nContinue?</string>
+    <string name="dialog_run_msg">Run the CVE-2026-98260 timer exploit and load KernelSU Next.\n\nSupported stock profiles: Pixel 8 Pro (CP3A.261005.005, device-tested); Pixel 9 series — Pixel 9 / 9 Pro / 9 Pro XL / 9 Pro Fold / 9a on CP4A.261205.008.B2 (same stock kernel; verified on Pixel 9 and Pixel 9a); Pixel 10a (CP4A.261205.008.B4), Pixel 10 series (CP4A.261205.008.B3) and Pixel 11 series (CP4A.261205.008.A2/B2), kernel-image verified. Exact device, kernel and 4 KiB pages are required. A failed run may require a reboot.\n\nContinue?</string>
     <string name="dialog_rerun_msg">The device is already rooted.\nRun the exploit again?\n\n(The load step is skipped when the module is already live.)</string>
     <string name="dialog_confirm_run">Run</string>
     <string name="dialog_cancel">Cancel</string>
