@@ -23,7 +23,7 @@ object DeviceProfile {
         pageSize = 4096L,
         label = label,
         build = "CP4A.261205.008.B2",
-        payload = "libtimer_tegu.so",
+        payload = "libtimer_pixel9.so",
     )
 
     val PROFILES = listOf(

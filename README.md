@@ -41,7 +41,7 @@ adb install app/build/outputs/apk/debug/app-debug.apk
 The build compiles `app/src/main/cpp/timer.c` twice with the profile headers into ARM64 payloads:
 
 - `offsets.h` → `libtimer_husky.so` (Pixel 8 Pro)
-- `offsets_tegu.h` (`-DPIXEL_PROFILE_TEGU`) → `libtimer_tegu.so` (Pixel 9 series: `tegu`, `tokay`, `caiman`, `komodo`, `comet`)
+- `offsets_tegu.h` (`-DPIXEL_PROFILE_TEGU`) → `libtimer_pixel9.so` (Pixel 9 series: `tegu`, `tokay`, `caiman`, `komodo`, `comet`)
 
 Set `ANDROID_NDK_HOME` or `ndk.dir` if the Android NDK is not found. The app version is **1.5** (`versionCode 6`).
 

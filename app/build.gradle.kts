@@ -6,8 +6,8 @@ plugins {
 
 // ─────────────────────────────────────────────────────────────────────────
 // Payload builds: timer.c + profile offsets + pixel_main.inc
-//   Pixel 8 Pro (husky) → libtimer_husky.so
-//   Pixel 9a    (tegu)  → libtimer_tegu.so (PIXEL_PROFILE_TEGU)
+//   Pixel 8 Pro (husky)      → libtimer_husky.so
+//   Pixel 9 series (tegu/...) → libtimer_pixel9.so (PIXEL_PROFILE_TEGU)
 //
 // The CVE-2026-98260 binaries ship inside the APK and are executed straight
 // from nativeLibraryDir (useLegacyPackaging keeps them uncompressed).  Building
@@ -96,15 +96,15 @@ val buildPayloadHusky = registerPayloadTask(
     File(payloadDir, "libtimer_husky.so"),
     emptyList()
 )
-val buildPayloadTegu = registerPayloadTask(
-    "buildPayloadTegu",
-    File(payloadDir, "libtimer_tegu.so"),
+val buildPayloadPixel9 = registerPayloadTask(
+    "buildPayloadPixel9",
+    File(payloadDir, "libtimer_pixel9.so"),
     listOf("-DPIXEL_PROFILE_TEGU")
 )
 val buildPayload by tasks.registering {
     group = "build"
     description = "Builds all timer exploit payloads into jniLibs (arm64)"
-    dependsOn(buildPayloadHusky, buildPayloadTegu)
+    dependsOn(buildPayloadHusky, buildPayloadPixel9)
 }
 
 android {
@@ -183,6 +183,7 @@ tasks.named<Delete>("clean") {
     delete(files(
         file("src/main/jniLibs/arm64-v8a/libtimer.so"),
         file("src/main/jniLibs/arm64-v8a/libtimer_husky.so"),
+        file("src/main/jniLibs/arm64-v8a/libtimer_pixel9.so"),
         file("src/main/jniLibs/arm64-v8a/libtimer_tegu.so")
     ))
 }
