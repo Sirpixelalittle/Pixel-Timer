@@ -2,6 +2,10 @@
 #include <sys/utsname.h>
 #include <sys/system_properties.h>
 
+#ifndef TARGET_LABEL
+#define TARGET_LABEL TARGET_DEVICE
+#endif
+
 static int saved_tracing, saved_buffer;
 static void restore_trace(void)
 {
@@ -47,9 +51,21 @@ static int profile_check(void)
 {
     struct utsname u;
     char device[PROP_VALUE_MAX] = {0};
+#ifdef TARGET_DEVICES
+    static const char *const allowed_devices[] = TARGET_DEVICES;
+#else
+    static const char *const allowed_devices[] = { TARGET_DEVICE };
+#endif
+    int device_ok = 0;
     __system_property_get("ro.product.device", device);
+    for (size_t i = 0; i < sizeof(allowed_devices) / sizeof(allowed_devices[0]); i++) {
+        if (!strcmp(device, allowed_devices[i])) {
+            device_ok = 1;
+            break;
+        }
+    }
     if (uname(&u) || strcmp(u.release, TARGET_RELEASE) ||
-        strcmp(device, TARGET_DEVICE) || sysconf(_SC_PAGESIZE) != PAGE) {
+        !device_ok || sysconf(_SC_PAGESIZE) != PAGE) {
         fputs("Unsupported device/kernel/page size; no tracing or timer activity.\n", stderr);
         return -1;
     }
@@ -155,7 +171,7 @@ int main(int argc, char **argv)
     unsigned char *raw = malloc(48u << 20);
     if (!raw) return 2;
     pin(g_cpu);
-    logf("[profile] %s / %s / %s\n", TARGET_DEVICE, TARGET_RELEASE, argv[1]);
+    logf("[profile] %s / %s / %s\n", TARGET_LABEL, TARGET_RELEASE, argv[1]);
     enable_events();
     kick_rss();
     usleep(50000);

@@ -3,9 +3,9 @@
     <!-- Header -->
     <string name="app_name">Pixel Timer</string>
     <string name="app_title">Pixel Timer</string>
-    <string name="app_subtitle">CVE-2026-98260 · Pixel 8 Pro &amp; Pixel 9a</string>
-    <string name="tested_profile">Pixel 8 Pro · CP3A.261005.005 · Pixel 9a · CP4A.261205.008.B2 (tested)</string>
-    <string name="unsupported_profile">Unsupported device or kernel. Requires Pixel 8 Pro CP3A.261005.005 or Pixel 9a CP4A.261205.008.B2 stock kernels.</string>
+    <string name="app_subtitle">CVE-2026-98260 · Pixel 8 Pro &amp; Pixel 9 series</string>
+    <string name="tested_profile">Tested: Pixel 8 Pro · Pixel 9a · Also: Pixel 9 / 9 Pro / 9 Pro XL / 9 Pro Fold (CP4A.261205.008.B2)</string>
+    <string name="unsupported_profile">Unsupported device or kernel. Requires Pixel 8 Pro CP3A.261005.005 or a supported Pixel 9 series CP4A.261205.008.B2 stock build.</string>
 
     <!-- Root status -->
     <string name="root_checking">Checking…</string>
@@ -60,7 +60,7 @@
     <!-- Dialogs -->
     <string name="dialog_run_title">Start rooting</string>
     <string name="dialog_rerun_title">Re-root</string>
-    <string name="dialog_run_msg">Run the CVE-2026-98260 timer exploit and load KernelSU Next.\n\nSupported: Pixel 8 Pro (CP3A.261005.005, kernel 6.1.162-android14-11-g9dd05ae3a1de-ab16261587, device-tested) and Pixel 9a (CP4A.261205.008.B2, kernel 6.1.172-android14-11-g685790ab5382-ab16614533, device-tested). A failed run may require a reboot.\n\nContinue?</string>
+    <string name="dialog_run_msg">Run the CVE-2026-98260 timer exploit and load KernelSU Next.\n\nSupported stock profiles: Pixel 8 Pro (CP3A.261005.005, device-tested) and the Pixel 9 series — Pixel 9 / 9 Pro / 9 Pro XL / 9 Pro Fold / 9a on CP4A.261205.008.B2 (same stock kernel; Pixel 9a device-tested, the other Pixel 9 models are kernel-image verified). Exact device, kernel and 4 KiB pages are required. A failed run may require a reboot.\n\nContinue?</string>
     <string name="dialog_rerun_msg">The device is already rooted.\nRun the exploit again?\n\n(The load step is skipped when the module is already live.)</string>
     <string name="dialog_confirm_run">Run</string>
     <string name="dialog_cancel">Cancel</string>

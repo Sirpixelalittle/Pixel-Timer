@@ -15,6 +15,17 @@ object DeviceProfile {
         val payload: String,
     )
 
+    private const val KERNEL_PIXEL9 = "6.1.172-android14-11-g685790ab5382-ab16614533"
+
+    private fun pixel9(device: String, label: String) = Profile(
+        device = device,
+        kernel = KERNEL_PIXEL9,
+        pageSize = 4096L,
+        label = label,
+        build = "CP4A.261205.008.B2",
+        payload = "libtimer_tegu.so",
+    )
+
     val PROFILES = listOf(
         Profile(
             device = "husky",
@@ -24,14 +35,11 @@ object DeviceProfile {
             build = "CP3A.261005.005",
             payload = "libtimer_husky.so",
         ),
-        Profile(
-            device = "tegu",
-            kernel = "6.1.172-android14-11-g685790ab5382-ab16614533",
-            pageSize = 4096L,
-            label = "Pixel 9a",
-            build = "CP4A.261205.008.B2",
-            payload = "libtimer_tegu.so",
-        ),
+        pixel9("tegu", "Pixel 9a"),
+        pixel9("tokay", "Pixel 9"),
+        pixel9("caiman", "Pixel 9 Pro"),
+        pixel9("komodo", "Pixel 9 Pro XL"),
+        pixel9("comet", "Pixel 9 Pro Fold"),
     )
 
     /** The matching profile for this device/kernel, or null if unsupported. */

@@ -1,4 +1,6 @@
-/* Pixel 9a (tegu), stock CP4A.261205.008.B2. Derived from Google build 16614533.
+/* Pixel 9 series (tegu/tokay/caiman/komodo/comet), stock CP4A.261205.008.B2.
+ * All five devices ship the same GKI kernel image (build 16614533, sha256
+ * 3e6c9d95...), so one profile serves the whole family.
  * Symbols, allocation return sites and struct layouts: boot.img kernel,
  * kallsyms, BTF and disassembly. Do not reuse for another kernel build.
  */
@@ -6,6 +8,8 @@
 #define PIXEL_TIMER_OFFSETS_TEGU_H
 #define TARGET_RELEASE "6.1.172-android14-11-g685790ab5382-ab16614533"
 #define TARGET_DEVICE "tegu"
+#define TARGET_DEVICES { "tegu", "tokay", "caiman", "komodo", "comet" }
+#define TARGET_LABEL "pixel9"
 #define PAGE 4096UL
 /* Tensor G4: 8 CPUs (husky's Tensor G3 has 9). */
 #define TRACE_CPUS 8
@@ -22,10 +26,11 @@
 #define KASLR_MIN_SLIDE 0x1000000000ULL
 #define KASLR_MAX_SLIDE 0x3000000000ULL
 #define KASLR_SLIDE_ALIGN 0x1fffffULL
-/* tegu's vendor_boot cmdline passes android_arch_task_struct_size=784
- * (0x310), so task_struct_vendor_size_setup() raises arch_task_struct_size
- * from 0x12c0 to 0x15d0.  That is the cache object_size (bytes_req); the
- * slab bytes_alloc rounds it up to 0x1600. */
+/* The Pixel 9 family vendor_boot cmdline passes
+ * android_arch_task_struct_size=784 (0x310), so
+ * task_struct_vendor_size_setup() raises arch_task_struct_size from 0x12c0
+ * to 0x15d0.  That is the cache object_size (bytes_req); the slab
+ * bytes_alloc rounds it up to 0x1600. */
 #define TASK_ALLOC_BYTES 0x15d0ULL
 #define OFF_TASK_CRED 0x838ULL
 #define OFF_TASK_LOGINUID 0x8f8ULL
