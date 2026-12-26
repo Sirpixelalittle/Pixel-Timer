@@ -6,7 +6,7 @@ import java.io.File
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 
-/** Runs the Pixel 8 Pro payload through Shizuku's shell UserService. */
+/** Runs the matched Pixel payload through Shizuku's shell UserService. */
 class RootService(private val context: Context) : IRootService.Stub() {
 
     private val running = AtomicBoolean(false)
@@ -60,8 +60,10 @@ class RootService(private val context: Context) : IRootService.Stub() {
             log(callback, "error: Shizuku shell (uid 2000) is required")
             return 1
         }
-        if (!DeviceProfile.isSupported()) {
-            log(callback, "error: unsupported device, kernel, or page size; Pixel 8 Pro profile only")
+        val profile = DeviceProfile.current()
+        if (profile == null) {
+            log(callback, "error: unsupported device, kernel, or page size; supported: " +
+                "Pixel 8 Pro, Pixel 9 series, Pixel 10 series, Pixel 10a, Pixel 11 series")
             return 2
         }
         if (moduleLive()) {
@@ -69,7 +71,7 @@ class RootService(private val context: Context) : IRootService.Stub() {
             return 0
         }
 
-        val timer = File(context.applicationInfo.nativeLibraryDir, "libtimer.so")
+        val timer = File(context.applicationInfo.nativeLibraryDir, profile.payload)
         if (!timer.isFile) {
             log(callback, "error: Pixel payload is missing")
             return 1
@@ -93,7 +95,7 @@ class RootService(private val context: Context) : IRootService.Stub() {
             return 1
         }
 
-        log(callback, "Pixel 8 Pro profile matched; starting root and KernelSU Next load")
+        log(callback, "${profile.label} (${profile.build}) profile matched; starting root and KernelSU Next load")
         val proc = ProcessBuilder(timer.absolutePath, "--install")
             .directory(workDir)
             .redirectErrorStream(true)

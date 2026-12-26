@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -20,6 +21,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.RestartAlt
@@ -87,6 +89,7 @@ fun RootScreen(
     isRunning: Boolean,
     autoRoot: Boolean,
     logs: List<String>,
+    onCopyLog: () -> Unit,
     onRun: () -> Unit,
     onAutoToggle: (Boolean) -> Unit,
     onOpenManager: () -> Unit,
@@ -119,7 +122,7 @@ fun RootScreen(
                         shape = RoundedCornerShape(50)
                     ) {
                         Text(
-                            "v1.3",
+                            "v1.5",
                             Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
                             fontSize = 11.sp,
                             color = TextSecondary
@@ -308,6 +311,24 @@ fun RootScreen(
                     color = TextSecondary,
                     letterSpacing = 2.sp
                 )
+                Spacer(Modifier.weight(1f))
+                TextButton(
+                    onClick = onCopyLog,
+                    enabled = logs.isNotEmpty(),
+                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp)
+                ) {
+                    Icon(
+                        Icons.Filled.ContentCopy,
+                        contentDescription = null,
+                        modifier = Modifier.size(14.dp)
+                    )
+                    Spacer(Modifier.width(6.dp))
+                    Text(
+                        stringResource(R.string.copy_log),
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
             }
             Spacer(Modifier.height(6.dp))
             Card(

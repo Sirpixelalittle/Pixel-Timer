@@ -5,12 +5,17 @@ plugins {
 }
 
 // ─────────────────────────────────────────────────────────────────────────
-// Pixel 8 Pro payload build: timer.c + offsets.h + pixel_main.inc → libtimer.so
+// Payload builds: timer.c + profile offsets + pixel_main.inc
+//   Pixel 8 Pro (husky)        → libtimer_husky.so
+//   Pixel 9 series             → libtimer_pixel9.so (PIXEL_PROFILE_PIXEL9)
+//   Pixel 10a (stallion)       → libtimer_stallion.so (PIXEL_PROFILE_STALLION)
+//   Pixel 10 series            → libtimer_pixel10.so (PIXEL_PROFILE_PIXEL10)
+//   Pixel 11 series            → libtimer_pixel11.so (PIXEL_PROFILE_PIXEL11)
 //
-// The CVE-2026-98260 binary ships inside the APK and is executed straight
-// from nativeLibraryDir (useLegacyPackaging keeps it uncompressed).  Building
-// it from Gradle keeps the payload in lockstep with the app: a plain
-// `./gradlew assembleDebug` always produces a fresh binary.  The flags are
+// The CVE-2026-98260 binaries ship inside the APK and are executed straight
+// from nativeLibraryDir (useLegacyPackaging keeps them uncompressed).  Building
+// them from Gradle keeps the payloads in lockstep with the app: a plain
+// `./gradlew assembleDebug` always produces fresh binaries.  The flags are
 // exactly the ones the exploit was verified with; keep them in sync with any
 // manual build.
 // ─────────────────────────────────────────────────────────────────────────
@@ -25,9 +30,14 @@ fun ndkHome(): String? {
     if (!ndkDirProp.isNullOrBlank()) return ndkDirProp
     val sdkDirProp = lines.firstOrNull { it.startsWith("sdk.dir=") }
         ?.substringAfter("=")?.trim()
-    val sdkDir = if (!sdkDirProp.isNullOrBlank()) sdkDirProp
-        else System.getenv("ANDROID_SDK_ROOT")
-    if (sdkDir != null) {
+    val sdkDirs = listOfNotNull(
+        sdkDirProp?.takeIf { it.isNotBlank() },
+        System.getenv("ANDROID_SDK_ROOT")?.takeIf { it.isNotBlank() },
+        System.getenv("ANDROID_HOME")?.takeIf { it.isNotBlank() },
+        System.getProperty("user.home")?.let { "$it/Library/Android/sdk" },
+        System.getProperty("user.home")?.let { "$it/Android/Sdk" }
+    )
+    for (sdkDir in sdkDirs) {
         val best = file("$sdkDir/ndk").listFiles()
             ?.filter { it.isDirectory }
             ?.maxByOrNull { it.name }
@@ -41,36 +51,84 @@ fun ndkHome(): String? {
     ).firstOrNull { file(it).exists() }
 }
 
-val buildPayload by tasks.registering(Exec::class) {
-    group = "build"
-    description = "Builds the timer exploit payload into jniLibs (arm64)"
-    val src = file("src/main/cpp/timer.c")
-    val out = file("src/main/jniLibs/arm64-v8a/libtimer.so")
-    inputs.files(src, file("src/main/cpp/offsets.h"), file("src/main/cpp/pixel_main.inc"))
-    outputs.file(out)
-    doFirst {
-        val ndk = ndkHome()
-            ?: throw GradleException(
-                "NDK not found — set ANDROID_NDK_HOME or ndk.dir in local.properties"
-            )
-        val windows = System.getProperty("os.name").startsWith("Windows")
-        val host = if (windows) "windows-x86_64" else "linux-x86_64"
-        val cc = "$ndk/toolchains/llvm/prebuilt/$host/bin/aarch64-linux-android31-clang" +
-            if (windows) ".cmd" else ""
-        if (!file(cc).exists()) throw GradleException("clang not found: $cc")
-        out.parentFile.mkdirs()
-        logger.lifecycle("payload: $src -> $out")
-        val args = listOf(
-            "-O2", "-std=gnu11", "-static",
-            "-Wall", "-Wextra", "-Wno-unused-parameter",
-            "-ffunction-sections", "-fdata-sections", "-Wl,--gc-sections",
-            src.absolutePath, "-o", out.absolutePath
+fun registerPayloadTask(name: String, out: File, defines: List<String>) =
+    tasks.register<Exec>(name) {
+        group = "build"
+        description = "Builds the $name payload into jniLibs (arm64)"
+        val src = file("src/main/cpp/timer.c")
+        inputs.files(
+            src,
+            file("src/main/cpp/offsets.h"),
+            file("src/main/cpp/offsets_pixel9.h"),
+            file("src/main/cpp/offsets_stallion.h"),
+            file("src/main/cpp/offsets_pixel10.h"),
+            file("src/main/cpp/offsets_pixel11.h"),
+            file("src/main/cpp/pixel_main.inc")
         )
-        if (windows)
-            commandLine(listOf("cmd", "/c", cc) + args)
-        else
-            commandLine(listOf(cc) + args)
+        outputs.file(out)
+        doFirst {
+            val ndk = ndkHome()
+                ?: throw GradleException(
+                    "NDK not found — set ANDROID_NDK_HOME or ndk.dir in local.properties"
+                )
+            val osName = System.getProperty("os.name")
+            val windows = osName.startsWith("Windows")
+            val host = when {
+                windows -> "windows-x86_64"
+                osName.startsWith("Mac") || osName.startsWith("Darwin") -> "darwin-x86_64"
+                else -> "linux-x86_64"
+            }
+            val cc = "$ndk/toolchains/llvm/prebuilt/$host/bin/aarch64-linux-android31-clang" +
+                if (windows) ".cmd" else ""
+            if (!file(cc).exists()) throw GradleException("clang not found: $cc")
+            out.parentFile.mkdirs()
+            logger.lifecycle("payload: $src -> $out")
+            val args = defines + listOf(
+                "-O2", "-std=gnu11", "-static",
+                "-Wall", "-Wextra", "-Wno-unused-parameter",
+                "-ffunction-sections", "-fdata-sections", "-Wl,--gc-sections",
+                src.absolutePath, "-o", out.absolutePath
+            )
+            if (windows)
+                commandLine(listOf("cmd", "/c", cc) + args)
+            else
+                commandLine(listOf(cc) + args)
+        }
     }
+
+val payloadDir = file("src/main/jniLibs/arm64-v8a")
+val buildPayloadHusky = registerPayloadTask(
+    "buildPayloadHusky",
+    File(payloadDir, "libtimer_husky.so"),
+    emptyList()
+)
+val buildPayloadPixel9 = registerPayloadTask(
+    "buildPayloadPixel9",
+    File(payloadDir, "libtimer_pixel9.so"),
+    listOf("-DPIXEL_PROFILE_PIXEL9")
+)
+val buildPayloadStallion = registerPayloadTask(
+    "buildPayloadStallion",
+    File(payloadDir, "libtimer_stallion.so"),
+    listOf("-DPIXEL_PROFILE_STALLION")
+)
+val buildPayloadPixel10 = registerPayloadTask(
+    "buildPayloadPixel10",
+    File(payloadDir, "libtimer_pixel10.so"),
+    listOf("-DPIXEL_PROFILE_PIXEL10")
+)
+val buildPayloadPixel11 = registerPayloadTask(
+    "buildPayloadPixel11",
+    File(payloadDir, "libtimer_pixel11.so"),
+    listOf("-DPIXEL_PROFILE_PIXEL11")
+)
+val buildPayload by tasks.registering {
+    group = "build"
+    description = "Builds all timer exploit payloads into jniLibs (arm64)"
+    dependsOn(
+        buildPayloadHusky, buildPayloadPixel9, buildPayloadStallion,
+        buildPayloadPixel10, buildPayloadPixel11
+    )
 }
 
 android {
@@ -81,8 +139,8 @@ android {
         applicationId = "com.pixeltimer.app"
         minSdk = 31
         targetSdk = 34
-        versionCode = 4
-        versionName = "1.3"
+        versionCode = 6
+        versionName = "1.5"
     }
 
     buildTypes {
@@ -144,7 +202,15 @@ dependencies {
 // The payload must exist before anything packages jniLibs.
 tasks.named("preBuild") { dependsOn(buildPayload) }
 
-// clean deletes build outputs; the generated payload lives in jniLibs.
+// clean deletes build outputs; the generated payloads live in jniLibs.
 tasks.named<Delete>("clean") {
-    delete(file("src/main/jniLibs/arm64-v8a/libtimer.so"))
+    delete(files(
+        file("src/main/jniLibs/arm64-v8a/libtimer.so"),
+        file("src/main/jniLibs/arm64-v8a/libtimer_husky.so"),
+        file("src/main/jniLibs/arm64-v8a/libtimer_pixel9.so"),
+        file("src/main/jniLibs/arm64-v8a/libtimer_tegu.so"),
+        file("src/main/jniLibs/arm64-v8a/libtimer_stallion.so"),
+        file("src/main/jniLibs/arm64-v8a/libtimer_pixel10.so"),
+        file("src/main/jniLibs/arm64-v8a/libtimer_pixel11.so")
+    ))
 }

@@ -2,6 +2,10 @@
 #include <sys/utsname.h>
 #include <sys/system_properties.h>
 
+#ifndef TARGET_LABEL
+#define TARGET_LABEL TARGET_DEVICE
+#endif
+
 static int saved_tracing, saved_buffer;
 static void restore_trace(void)
 {
@@ -47,9 +51,21 @@ static int profile_check(void)
 {
     struct utsname u;
     char device[PROP_VALUE_MAX] = {0};
+#ifdef TARGET_DEVICES
+    static const char *const allowed_devices[] = TARGET_DEVICES;
+#else
+    static const char *const allowed_devices[] = { TARGET_DEVICE };
+#endif
+    int device_ok = 0;
     __system_property_get("ro.product.device", device);
+    for (size_t i = 0; i < sizeof(allowed_devices) / sizeof(allowed_devices[0]); i++) {
+        if (!strcmp(device, allowed_devices[i])) {
+            device_ok = 1;
+            break;
+        }
+    }
     if (uname(&u) || strcmp(u.release, TARGET_RELEASE) ||
-        strcmp(device, TARGET_DEVICE) || sysconf(_SC_PAGESIZE) != PAGE) {
+        !device_ok || sysconf(_SC_PAGESIZE) != PAGE) {
         fputs("Unsupported device/kernel/page size; no tracing or timer activity.\n", stderr);
         return -1;
     }
@@ -106,7 +122,7 @@ static int root_worker(const char *mode)
           "grep -q '^CapEff:.*000001ffffffffff' /proc/self/status || exit 2; "
           "echo ROOT_VERIFIED; "
           "/system/bin/linker64 /data/local/tmp/pixel-timer-app/ksud "
-          "late-load --kmi android14-6.1 --package-name com.rifsxd.ksunext; "
+          "late-load --kmi " TARGET_KMI " --package-name com.rifsxd.ksunext; "
           "rc=$?; "
           "i=0; while [ $i -lt 30 ] && ! grep -q '^kernelsu ' /proc/modules; do sleep 1; i=$((i+1)); done; "
           "if grep -q '^kernelsu ' /proc/modules; then echo KSU_LOADED; rc=0; else echo KSU_NOT_LOADED; test $rc -eq 0 && rc=3; fi; "
@@ -154,8 +170,11 @@ int main(int argc, char **argv)
     }
     unsigned char *raw = malloc(48u << 20);
     if (!raw) return 2;
+    init_cpus();
+    g_cpu = cpu_at(CPU_TRIG);
     pin(g_cpu);
-    logf("[profile] %s / %s / %s\n", TARGET_DEVICE, TARGET_RELEASE, argv[1]);
+    logf("[profile] %s / %s / %s cpus=%d\n", TARGET_LABEL, TARGET_RELEASE,
+         argv[1], g_ncpus);
     enable_events();
     kick_rss();
     usleep(50000);
@@ -199,8 +218,8 @@ int main(int argc, char **argv)
     g_cred_live = 1;
     if (stage_write(0, 0, "selinux", raw, NULL, SELINUX_ENFORCE_ZAP) ||
         stage_write(fc.A + CRED_UID_OFF, 0, "uid_gid", raw, NULL, 0) ||
-        stage_write(fc.A + 0x14, 0, "euid_egid", raw, NULL, 0) ||
-        stage_write(fc.A + 0x0c, 0, "suid_sgid", raw, NULL, 0))
+        stage_write(fc.A + CRED_EUID_OFF, 0, "euid_egid", raw, NULL, 0) ||
+        stage_write(fc.A + CRED_SUID_OFF, 0, "suid_sgid", raw, NULL, 0))
         park_forever("credential repair stage failed");
     if (write(go_fd, "A", 1) != 1) park_forever("worker wake failed");
     close(go_fd);
