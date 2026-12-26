@@ -170,8 +170,11 @@ int main(int argc, char **argv)
     }
     unsigned char *raw = malloc(48u << 20);
     if (!raw) return 2;
+    init_cpus();
+    g_cpu = cpu_at(CPU_TRIG);
     pin(g_cpu);
-    logf("[profile] %s / %s / %s\n", TARGET_LABEL, TARGET_RELEASE, argv[1]);
+    logf("[profile] %s / %s / %s cpus=%d\n", TARGET_LABEL, TARGET_RELEASE,
+         argv[1], g_ncpus);
     enable_events();
     kick_rss();
     usleep(50000);

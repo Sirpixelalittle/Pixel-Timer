@@ -11,6 +11,9 @@
 #define TARGET_LABEL "pixel10"
 #define TARGET_KMI "android16-6.12"
 #define PAGE 4096UL
+/* Force posix_timers_cache slab growth while calibrating the linear-map base. */
+#define TIMER_SLAB_PRIMER 8192
+#define TIMER_CAL_TRACED 1024
 #define TRACE_CPUS 8
 /* alloc_posix_timer() -> kmem_cache_alloc_noprof(posix_timers_cache) return */
 #define STATIC_TIMER_SITE 0xffffffc0802c939cULL
